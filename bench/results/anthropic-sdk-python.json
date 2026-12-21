@@ -1,0 +1,49 @@
+{"name": "repomix (defaults)", "median_s": 1.9958, "best_s": 1.9072, "peak_rss_mb": 344.7, "exit_codes": [0], "runs": 5}
+{"name": "repomix (identical mode)", "median_s": 1.3849, "best_s": 1.3378, "peak_rss_mb": 328.4, "exit_codes": [0], "runs": 5}
+{"name": "rattlemix", "median_s": 0.086, "best_s": 0.0817, "peak_rss_mb": 11.1, "exit_codes": [0], "runs": 5}
+{"name": "same source, rustc -O", "median_s": 0.0974, "best_s": 0.0944, "peak_rss_mb": 11.1, "exit_codes": [0], "runs": 5}
+{
+ "target": "/home/claude/src/anthropic-sdk-python",
+ "results": [
+  {
+   "name": "repomix (defaults)",
+   "median_s": 1.9958,
+   "best_s": 1.9072,
+   "peak_rss_mb": 344.7,
+   "exit_codes": [
+    0
+   ],
+   "runs": 5
+  },
+  {
+   "name": "repomix (identical mode)",
+   "median_s": 1.3849,
+   "best_s": 1.3378,
+   "peak_rss_mb": 328.4,
+   "exit_codes": [
+    0
+   ],
+   "runs": 5
+  },
+  {
+   "name": "rattlemix",
+   "median_s": 0.086,
+   "best_s": 0.0817,
+   "peak_rss_mb": 11.1,
+   "exit_codes": [
+    0
+   ],
+   "runs": 5
+  },
+  {
+   "name": "same source, rustc -O",
+   "median_s": 0.0974,
+   "best_s": 0.0944,
+   "peak_rss_mb": 11.1,
+   "exit_codes": [
+    0
+   ],
+   "runs": 5
+  }
+ ]
+}

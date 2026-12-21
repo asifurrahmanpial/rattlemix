@@ -1,0 +1,49 @@
+{"name": "repomix (defaults)", "median_s": 1.7161, "best_s": 1.6507, "peak_rss_mb": 285.4, "exit_codes": [0], "runs": 5}
+{"name": "repomix (identical mode)", "median_s": 1.4212, "best_s": 1.2094, "peak_rss_mb": 252.1, "exit_codes": [0], "runs": 5}
+{"name": "rattlemix", "median_s": 0.0753, "best_s": 0.0734, "peak_rss_mb": 11.1, "exit_codes": [0], "runs": 5}
+{"name": "same source, rustc -O", "median_s": 0.0963, "best_s": 0.0902, "peak_rss_mb": 11.1, "exit_codes": [0], "runs": 5}
+{
+ "target": "/home/claude/src/claude-code",
+ "results": [
+  {
+   "name": "repomix (defaults)",
+   "median_s": 1.7161,
+   "best_s": 1.6507,
+   "peak_rss_mb": 285.4,
+   "exit_codes": [
+    0
+   ],
+   "runs": 5
+  },
+  {
+   "name": "repomix (identical mode)",
+   "median_s": 1.4212,
+   "best_s": 1.2094,
+   "peak_rss_mb": 252.1,
+   "exit_codes": [
+    0
+   ],
+   "runs": 5
+  },
+  {
+   "name": "rattlemix",
+   "median_s": 0.0753,
+   "best_s": 0.0734,
+   "peak_rss_mb": 11.1,
+   "exit_codes": [
+    0
+   ],
+   "runs": 5
+  },
+  {
+   "name": "same source, rustc -O",
+   "median_s": 0.0963,
+   "best_s": 0.0902,
+   "peak_rss_mb": 11.1,
+   "exit_codes": [
+    0
+   ],
+   "runs": 5
+  }
+ ]
+}

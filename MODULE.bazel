@@ -1,0 +1,8 @@
+module(name = "rattlemix")
+
+bazel_dep(name = "rattle")
+local_path_override(
+    module_name = "rattle",
+    # Rattle's folder inside a checkout of github.com/anthropics/rattle. Change it to yours.
+    path = "../rattle/rattle",
+)
