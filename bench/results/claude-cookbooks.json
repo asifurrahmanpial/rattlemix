@@ -1,9 +1,5 @@
-{"name": "repomix (defaults)", "median_s": 2.3906, "best_s": 2.3623, "peak_rss_mb": 717.9, "exit_codes": [0], "runs": 3}
-{"name": "repomix (identical mode)", "median_s": 1.5158, "best_s": 1.5063, "peak_rss_mb": 687.2, "exit_codes": [0], "runs": 3}
-{"name": "rattlemix", "median_s": 0.1235, "best_s": 0.1218, "peak_rss_mb": 37.2, "exit_codes": [0], "runs": 3}
-{"name": "same source, rustc -O", "median_s": 0.1249, "best_s": 0.122, "peak_rss_mb": 18.3, "exit_codes": [0], "runs": 3}
 {
- "target": "/home/claude/src/claude-cookbooks",
+ "target": "anthropics/claude-cookbooks",
  "results": [
   {
    "name": "repomix (defaults)",

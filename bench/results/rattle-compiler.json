@@ -1,9 +1,5 @@
-{"name": "repomix (defaults)", "median_s": 14.2983, "best_s": 14.1074, "peak_rss_mb": 1667.1, "exit_codes": [0], "runs": 3}
-{"name": "repomix (identical mode)", "median_s": 10.124, "best_s": 9.9378, "peak_rss_mb": 1647.6, "exit_codes": [0], "runs": 3}
-{"name": "rattlemix", "median_s": 0.847, "best_s": 0.8369, "peak_rss_mb": 25.4, "exit_codes": [0], "runs": 3}
-{"name": "same source, rustc -O", "median_s": 1.0628, "best_s": 1.0452, "peak_rss_mb": 16.6, "exit_codes": [0], "runs": 3}
 {
- "target": "/home/claude/anthropics/rattle/rattle",
+ "target": "anthropics/rattle, rattle/ folder",
  "results": [
   {
    "name": "repomix (defaults)",

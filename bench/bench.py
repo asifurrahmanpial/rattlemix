@@ -4,6 +4,11 @@
 Each command runs RUNS times after one warm-up run; it reports the median and best wall time and
 the peak resident memory of the largest process it started (getrusage of the waited children).
 Every run gets its own fresh Python child, so the memory peak is per run.
+
+Usage: bench.py DIR RATTLEMIX [RUSTC_BUILD] > bench/results/NAME.json
+
+Progress lines go to stderr, so stdout is one JSON document. Set REPOMIX_CJS to Repomix's
+bin/repomix.cjs and RUNS to change the number of timed runs.
 """
 import json, os, statistics, subprocess, sys, time
 
@@ -42,15 +47,17 @@ def bench(name, cmd, cwd):
         "exit_codes": sorted(codes),
         "runs": RUNS,
     }
-    print(json.dumps(res), flush=True)
+    print(json.dumps(res), file=sys.stderr, flush=True)
     return res
 
 
 def main():
+    if len(sys.argv) < 3:
+        sys.exit("usage: bench.py DIR RATTLEMIX [RUSTC_BUILD]")
     target = sys.argv[1]
     rattlemix = sys.argv[2]
     out = "/tmp/bench-out.xml"
-    results = {"target": target, "results": []}
+    results = {"target": os.path.basename(os.path.abspath(target)), "results": []}
     results["results"].append(bench("repomix (defaults)", REPOMIX + ["-o", out, "."], target))
     results["results"].append(bench(
         "repomix (identical mode)",
