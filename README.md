@@ -8,6 +8,13 @@ Repomix packs a whole codebase into one file that you can hand to Claude or any 
 rattlemix [DIR] [-o FILE | --stdout]
 ```
 
+- `DIR` is the folder to pack, the current folder if you leave it out.
+- With no option, rattlemix writes `repomix-output.xml` in the current folder, as Repomix does.
+- `-o FILE` (or `--output FILE`) writes to `FILE`, and `-o -` or `--stdout` writes to stdout.
+
+The output is the XML that Repomix writes, so anything that reads Repomix's output reads
+rattlemix's too. [docs/how-it-works.md](docs/how-it-works.md) explains how it gets the same bytes.
+
 ![Repomix vs rattlemix](bench/chart.svg)
 
 ## Numbers
@@ -27,11 +34,11 @@ Measured on a 4 vCPU Xeon (2.1 GHz) Linux sandbox, warm page cache. Repomix 1.19
 - **Install size:** rattlemix is one 333,528-byte file. Repomix needs the Node binary (125 MB) and its `node_modules` (105 MB), about 690x more.
 - **Rattle's O3 vs LLVM:** the same source built with `rustc -O` took 0.096 s, 0.097 s, 0.125 s and 1.06 s on the four rows above, so on these runs Rattle's verified O3 backend kept up with LLVM or beat it.
 
-"Identical mode" is `repomix --no-security-check --no-git-sort-by-changes`, which writes exactly the same bytes as rattlemix. "Defaults" is plain `repomix`, which also counts tokens, scans for secrets and sorts files by git history, so it does more work than rattlemix. `bench/bench.py` reproduces every row, and `bench/results/` has the raw numbers.
+"Identical mode" is `repomix --no-security-check --no-git-sort-by-changes`, which writes exactly the same bytes as rattlemix. "Defaults" is plain `repomix`, which also counts tokens, scans for secrets and sorts files by git history, so it does more work than rattlemix. `bench/bench.py DIR BIN > bench/results/NAME.json` reproduces a row, and [bench/results/](bench/results/) has the raw numbers.
 
 ## Same output, byte for byte
 
-rattlemix's output is byte-identical to `repomix --no-security-check --no-git-sort-by-changes --stdout DIR` on every folder we tried: anthropics/claude-code, anthropic-sdk-python, claude-cookbooks, modelcontextprotocol/servers, ccusage, and the `rattle/`, `x86-model/` and `skills/` folders of anthropics/rattle, plus a fixture of edge cases (nested `.gitignore` negations, `.git/info/exclude`, symlinks, BOMs, CRLF, empty and binary files, accented and mixed-case names). `bench/compare.sh DIR` runs both and checks.
+rattlemix's output is byte-identical to `repomix --no-security-check --no-git-sort-by-changes --stdout DIR` on every folder we tried: anthropics/claude-code, anthropic-sdk-python, claude-cookbooks, modelcontextprotocol/servers, ccusage, and the `rattle/`, `x86-model/` and `skills/` folders of anthropics/rattle, plus a fixture of edge cases (nested `.gitignore` negations, `.git/info/exclude`, symlinks, BOMs, CRLF, empty and binary files, accented and mixed-case names). `bench/compare.sh DIR [BIN]` runs both and checks, and exits 1 if they differ.
 
 ## What is proved
 
